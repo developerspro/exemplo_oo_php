@@ -17,4 +17,28 @@ public function __construct(){
     }
 }
 
+public function autenticar($usuario, $senha){
+
+$sql = "select * from login where usuario='".$usuario."' and senha='".$senha."'";
+$stmt = $this->pdo->query($sql);
+$linha = $stmt->fetch();
+
+return $linha;
+}
+
+public function listar(){
+    $stmt = $this->pdo->prepare("SELECT * FROM login");
+    $stmt->execute();
+    $usuario = $stmt->fetchAll();
+    return $usuario;
+}
+
+
+public function removerUsuario($id){
+    
+$stmt = $this->pdo->prepare("DELETE FROM login WHERE id = :id");
+$stmt->bindParam(':id', $id);
+$stmt->execute();
+}
+
 }
