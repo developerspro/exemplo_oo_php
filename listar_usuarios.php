@@ -2,7 +2,7 @@
 session_start();
 require_once "Dao.php";
 $dao = new Dao();
-$usuario = $dao->listar();
+$usuario = $dao->listarUsuarios();
 
 include "cabecalho.php";
 include "menu.php";
