@@ -1,9 +1,8 @@
 <?php
-require_once "conexao.php";
+require_once "Dao.php";
+$dao = new Dao();
+$linha = $dao->autenticar($_POST["usuario"],$_POST["senha"]);
 
-$sql = "select * from login where usuario='".$_POST["usuario"]."' and senha='".$_POST["senha"]."'";
-$stmt = $pdo->query($sql);
-$linha = $stmt->fetch();
 if($linha){
     session_start();
     $_SESSION['logado']=true;
