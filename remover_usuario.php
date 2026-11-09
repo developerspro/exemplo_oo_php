@@ -1,12 +1,10 @@
 <?php
 session_start();
 
-require_once "conexao.php";
+require_once "Dao.php";
+$dao = new Dao();
+$dao->removerUsuario($_GET["id"]);
 
-$id= $_GET["id"];
-$stmt = $pdo->prepare("DELETE FROM login WHERE id = :id");
-$stmt->bindParam(':id', $id);
-$stmt->execute();
 
 include "cabecalho.php";
 include "menu.php";

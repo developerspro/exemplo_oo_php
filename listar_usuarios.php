@@ -1,10 +1,8 @@
 <?php
 session_start();
-require_once "conexao.php";
-
-$stmt = $pdo->prepare("SELECT * FROM login");
-$stmt->execute();
-$usuario = $stmt->fetchAll();
+require_once "Dao.php";
+$dao = new Dao();
+$usuario = $dao->listar();
 
 include "cabecalho.php";
 include "menu.php";
